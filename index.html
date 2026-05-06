@@ -1,0 +1,547 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>安仔小游戏乐园 | 8个小游戏合集</title>
+    <meta
+      name="description"
+      content="一个可直接在浏览器打开的 8 合 1 小游戏网页，包含拍照、追逐、找不同、金币、赛车、拳击、飘飘举旗和火柴人大战坦克。"
+    >
+    <meta name="theme-color" content="#ff8e52">
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="安仔小游戏乐园 | 8个小游戏合集">
+    <meta
+      property="og:description"
+      content="打开网页就能玩 8 个小游戏：拍照、追逐、找不同、金币、赛车、拳击、举旗和坦克大战。"
+    >
+    <meta property="og:image" content="share-card.svg">
+    <meta property="og:locale" content="zh_CN">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="安仔小游戏乐园 | 8个小游戏合集">
+    <meta
+      name="twitter:description"
+      content="打开网页就能玩 8 个小游戏：拍照、追逐、找不同、金币、赛车、拳击、举旗和坦克大战。"
+    >
+    <meta name="twitter:image" content="share-card.svg">
+    <link rel="icon" href="favicon.svg" type="image/svg+xml">
+    <link rel="stylesheet" href="style.css">
+  </head>
+  <body data-chapter="menu">
+    <div class="shell">
+      <header class="hero">
+        <div class="hero-copy">
+          <p id="heroEyebrow" class="eyebrow">Game Select</p>
+          <h1 id="heroTitle">主页面 · 选择一个游戏开始</h1>
+          <p id="heroLede" class="lede">
+            这里不再是顺序闯关，而是一个主页面。你可以直接进入拍照游戏、追逐躲避游戏、“转的不一样”、“金币猜猜猜”、“小车冲冲冲”、“拳击小人大乱斗”、“飘飘举旗”，或者第八个“火柴人大战坦克”。
+          </p>
+        </div>
+
+        <div class="hero-stats">
+          <div class="pill">
+            <span id="statLabelOne">可选游戏</span>
+            <strong id="statValueOne">8</strong>
+          </div>
+          <div class="pill">
+            <span id="statLabelTwo">拍照最高单拍</span>
+            <strong id="statValueTwo">0</strong>
+          </div>
+          <div class="pill">
+            <span id="statLabelThree">追逐 / 找不同 / 金币 / 赛车 / 拳击 / 举旗 / 坦克</span>
+            <strong id="statValueThree">0</strong>
+          </div>
+          <button id="homeButton" class="pill pill-button game-only" type="button">返回主页</button>
+        </div>
+      </header>
+
+      <section class="menu-screen menu-only">
+        <div class="menu-intro-card">
+          <p class="menu-kicker">Game Select</p>
+          <h2>选择一个游戏开始</h2>
+          <p>
+            现在不是按顺序闯关了，而是先进入主页面。你可以直接选“拍照游戏”、“追逐躲避游戏”、“转的不一样”、“金币猜猜猜”、“小车冲冲冲”、“拳击小人大乱斗”、“飘飘举旗”，或者第八个“火柴人大战坦克”。
+          </p>
+        </div>
+
+        <div class="choice-grid">
+          <article class="choice-card">
+            <p class="choice-tag">Photo Game</p>
+            <h3>奇诺比奥拍照</h3>
+            <p>盯住奇诺比奥跳舞和蜜蜂绕飞的瞬间，拍出和目标照片完全一致的画面。</p>
+            <ul class="menu-points">
+              <li>目标图比对</li>
+              <li>100 分才算命中</li>
+              <li>三张目标连续挑战</li>
+            </ul>
+            <button id="menuPhotoButton" class="button primary menu-button" type="button">进入拍照游戏</button>
+          </article>
+
+          <article class="choice-card chase-card">
+            <p class="choice-tag">Chase Game</p>
+            <h3>追逐躲避</h3>
+            <p>在两条路之间换道和跳跃，避开墙、路障和管道，还要防住越来越多的幽灵。</p>
+            <ul class="menu-points">
+              <li>墙只能换道</li>
+              <li>路障和管道可以跳</li>
+              <li>星星无敌或保护罩通关</li>
+            </ul>
+            <button id="menuChaseButton" class="button accent menu-button" type="button">进入追逐游戏</button>
+          </article>
+
+          <article class="choice-card odd-card">
+            <p class="choice-tag">Odd One Out</p>
+            <h3>转的不一样</h3>
+            <p>四个圆圈里有三个相同小人和一个不同小人，圆圈持续旋转，你要边看边抓出那个不一样的。</p>
+            <ul class="menu-points">
+              <li>四选一找不同</li>
+              <li>圆圈持续旋转</li>
+              <li>小人和追逐游戏同款</li>
+            </ul>
+            <button id="menuOddityButton" class="button menu-button" type="button">进入转的不一样</button>
+          </article>
+
+          <article class="choice-card coin-card">
+            <p class="choice-tag">Coin Count</p>
+            <h3>金币猜猜猜</h3>
+            <p>好多金币围成一个摩天轮一样的大圈持续旋转。你要边看边数，再从下面三个答案里选出正确数量。</p>
+            <ul class="menu-points">
+              <li>三选一数金币</li>
+              <li>四轮越来越快</li>
+              <li>每轮背景都会换</li>
+            </ul>
+            <button id="menuCoinButton" class="button accent menu-button" type="button">进入金币猜猜猜</button>
+          </article>
+
+          <article class="choice-card race-card">
+            <p class="choice-tag">Kart Battle</p>
+            <h3>小车冲冲冲</h3>
+            <p>最少 4 台、最多 8 台小车同场竞争。你可以加速、躲障碍，还能用喇叭、章鱼、无敌星、食人花和火焰球狠狠干扰对手。</p>
+            <ul class="menu-points">
+              <li>4 到 8 台车同场竞速</li>
+              <li>实时竞争前三名</li>
+              <li>障碍和道具一起乱斗</li>
+            </ul>
+            <button id="menuRaceButton" class="button primary menu-button" type="button">进入小车冲冲冲</button>
+          </article>
+
+          <article class="choice-card boxing-card">
+            <p class="choice-tag">Boxing Brawl</p>
+            <h3>拳击小人大乱斗</h3>
+            <p>可以先选人数，再决定打一对一还是群体大乱斗。群战里还能靠元素和宝石规则走另一条胜利路线。</p>
+            <ul class="menu-points">
+              <li>1v1 或 3 到 12 人群殴</li>
+              <li>击倒胜利或宝石胜利</li>
+              <li>机器人会掉落元素</li>
+            </ul>
+            <button id="menuBoxingButton" class="button menu-button" type="button">进入拳击小人大乱斗</button>
+          </article>
+
+          <article class="choice-card flag-card">
+            <p class="choice-tag">Flag Panic</p>
+            <h3>飘飘举旗</h3>
+            <p>指挥小人会拿着白旗和红旗做假动作。你得立刻举出同色旗子，慢过电脑或举错，就会被射破气球掉下去。</p>
+            <ul class="menu-points">
+              <li>白旗红旗极速反应</li>
+              <li>指挥官会先虚晃一下</li>
+              <li>还能和电脑玩家竞速</li>
+            </ul>
+            <button id="menuFlagButton" class="button accent menu-button" type="button">进入飘飘举旗</button>
+          </article>
+
+          <article class="choice-card tank-card">
+            <p class="choice-tag">Tank Rush</p>
+            <h3>火柴人大战坦克</h3>
+            <p>火柴人会一直往前走，前方不断冒出坦克和炮弹。你要跳过去、举盾格挡，还得用激光剑顶住最后那个飞行装 AK boss。</p>
+            <ul class="menu-points">
+              <li>跳坦克还能踩爆拿分</li>
+              <li>盾牌要手动挡炮弹</li>
+              <li>最后还有飞行装 boss</li>
+            </ul>
+            <button id="menuTankButton" class="button primary menu-button" type="button">进入火柴人大战坦克</button>
+          </article>
+        </div>
+      </section>
+
+      <main class="game-grid game-only">
+        <section class="stage-card">
+          <div class="stage-head">
+            <span id="modeBadge" class="live-tag">PHOTO</span>
+            <span id="stageName" class="level-name">拍照游戏 · 花园热身</span>
+          </div>
+
+          <div class="stage-frame">
+            <canvas id="stageCanvas" width="960" height="720" aria-label="游戏舞台"></canvas>
+            <div id="flash" class="flash"></div>
+            <div class="viewfinder viewfinder-a"></div>
+            <div class="viewfinder viewfinder-b"></div>
+            <div class="viewfinder viewfinder-c"></div>
+            <div class="viewfinder viewfinder-d"></div>
+          </div>
+
+          <div id="stageLegend" class="stage-legend"></div>
+        </section>
+
+        <aside class="panel-stack">
+          <section class="photo-card photo-only">
+            <div class="card-head">
+              <h2>目标照片</h2>
+              <span class="badge">必须完全一致</span>
+            </div>
+            <canvas id="targetCanvas" width="320" height="240" aria-label="目标照片"></canvas>
+            <p id="goalText" class="caption">观察奇诺比奥动作和蜜蜂所在位置。</p>
+          </section>
+
+          <section class="photo-card photo-only">
+            <div class="card-head">
+              <h2>你的最新照片</h2>
+              <span class="badge soft">拍下来才会评分</span>
+            </div>
+            <canvas id="shotCanvas" width="320" height="240" aria-label="拍摄结果"></canvas>
+            <p id="shotText" class="caption">按下快门开始挑战。</p>
+          </section>
+
+          <section class="photo-card chase-only">
+            <div class="card-head">
+              <h2>逃生雷达</h2>
+              <span class="badge ghost">两条路</span>
+            </div>
+            <canvas id="chaseMiniCanvas" width="320" height="240" aria-label="追逐雷达"></canvas>
+            <p id="chaseMissionText" class="caption">墙只能换道，路障和管道可以跳，注意会喷幽灵或星星的管道。</p>
+          </section>
+
+          <section class="photo-card chase-only">
+            <div class="card-head">
+              <h2>实时播报</h2>
+              <span class="badge soft">幽灵越来越多</span>
+            </div>
+
+            <div class="meter-stack">
+              <div class="meter-head">
+                <span>逃生进度</span>
+                <strong id="distanceText">0%</strong>
+              </div>
+              <div class="meter">
+                <div id="distanceFill" class="meter-fill amber"></div>
+              </div>
+
+              <div class="meter-head">
+                <span>危险程度</span>
+                <strong id="dangerText">低</strong>
+              </div>
+              <div class="meter">
+                <div id="dangerFill" class="meter-fill red"></div>
+              </div>
+
+              <div class="meter-head">
+                <span>追兵规模</span>
+                <strong id="ghostText">3 只</strong>
+              </div>
+              <div class="meter">
+                <div id="ghostFill" class="meter-fill mint"></div>
+              </div>
+            </div>
+
+            <div id="chaseLog" class="log-list"></div>
+          </section>
+
+          <section class="photo-card odd-only">
+            <div class="card-head">
+              <h2>找谁不一样</h2>
+              <span class="badge spin">四选一</span>
+            </div>
+            <div class="odd-key-grid">
+              <span>1 左上</span>
+              <span>2 右上</span>
+              <span>3 左下</span>
+              <span>4 右下</span>
+            </div>
+            <p id="oddMissionText" class="caption">四个圆圈里有三个相同小人和一个不同小人。它们会一直转，直接点圆圈或按 1-4 选答案。</p>
+          </section>
+
+          <section class="photo-card odd-only">
+            <div class="card-head">
+              <h2>本局记录</h2>
+              <span class="badge soft">越转越晕</span>
+            </div>
+
+            <div class="meter-stack">
+              <div class="meter-head">
+                <span>完成进度</span>
+                <strong id="oddRoundText">0 / 5</strong>
+              </div>
+              <div class="meter">
+                <div id="oddProgressFill" class="meter-fill blue"></div>
+              </div>
+
+              <div class="meter-head">
+                <span>猜错次数</span>
+                <strong id="oddMistakeText">0</strong>
+              </div>
+
+              <div class="meter-head">
+                <span>最长连中</span>
+                <strong id="oddStreakText">0</strong>
+              </div>
+            </div>
+
+            <div id="oddLog" class="log-list"></div>
+          </section>
+
+          <section class="photo-card coin-only">
+            <div class="card-head">
+              <h2>答题提示</h2>
+              <span class="badge coin">三选一</span>
+            </div>
+            <div id="coinChoicePreview" class="coin-choice-preview"></div>
+            <p id="coinMissionText" class="caption">数清楚这一圈金币，再从下面三个答案里选一个。</p>
+          </section>
+
+          <section class="photo-card coin-only">
+            <div class="card-head">
+              <h2>本局记录</h2>
+              <span class="badge soft">越转越快</span>
+            </div>
+
+            <div class="meter-stack">
+              <div class="meter-head">
+                <span>完成进度</span>
+                <strong id="coinRoundText">0 / 4</strong>
+              </div>
+              <div class="meter">
+                <div id="coinProgressFill" class="meter-fill amber"></div>
+              </div>
+
+              <div class="meter-head">
+                <span>猜错次数</span>
+                <strong id="coinMistakeText">0</strong>
+              </div>
+
+              <div class="meter-head">
+                <span>最长连中</span>
+                <strong id="coinStreakText">0</strong>
+              </div>
+            </div>
+
+            <div id="coinLog" class="log-list"></div>
+          </section>
+
+          <section class="photo-card race-only">
+            <div class="card-head">
+              <h2>比赛设置</h2>
+              <span class="badge race">4 - 8 台</span>
+            </div>
+            <div id="raceSetupGrid" class="race-setup-grid"></div>
+            <p id="raceMissionText" class="caption">先选参赛车辆数量，再开始这场混战竞速。</p>
+          </section>
+
+          <section class="photo-card race-only">
+            <div class="card-head">
+              <h2>实时排名</h2>
+              <span class="badge soft">前三名</span>
+            </div>
+
+            <div class="meter-stack">
+              <div class="meter-head">
+                <span>你的名次</span>
+                <strong id="racePlaceText">准备中</strong>
+              </div>
+
+              <div class="meter-head">
+                <span>当前车数</span>
+                <strong id="raceCountText">6 台</strong>
+              </div>
+
+              <div class="meter-head">
+                <span>加速状态</span>
+                <strong id="raceBoostText">待命</strong>
+              </div>
+
+              <div class="meter-head">
+                <span>特殊效果</span>
+                <strong id="raceItemText">无</strong>
+              </div>
+            </div>
+
+            <div id="raceStandings" class="race-standings"></div>
+            <div id="raceLog" class="log-list"></div>
+          </section>
+
+          <section class="photo-card boxing-only">
+            <div class="card-head">
+              <h2>乱斗设置</h2>
+              <span class="badge boxing">双模式</span>
+            </div>
+            <div id="boxingSetupBoard" class="boxing-setup-board"></div>
+            <p id="boxingMissionText" class="caption">先选模式、人数和胜利方法，再开始这场拳击乱斗。</p>
+          </section>
+
+          <section class="photo-card boxing-only">
+            <div class="card-head">
+              <h2>战况面板</h2>
+              <span class="badge soft">元素 / 宝石</span>
+            </div>
+
+            <div class="meter-stack">
+              <div class="meter-head">
+                <span>当前模式</span>
+                <strong id="boxingModeText">1v1</strong>
+              </div>
+
+              <div class="meter-head">
+                <span>参战人数</span>
+                <strong id="boxingCountText">2 人</strong>
+              </div>
+
+              <div class="meter-head">
+                <span>胜利方式</span>
+                <strong id="boxingVictoryText">击倒电脑</strong>
+              </div>
+
+              <div class="meter-head">
+                <span>玩家状态</span>
+                <strong id="boxingStatusMetricText">准备中</strong>
+              </div>
+            </div>
+
+            <div id="boxingGemBoard" class="boxing-gem-board"></div>
+            <div id="boxingLog" class="log-list"></div>
+          </section>
+
+          <section class="photo-card flag-only">
+            <div class="card-head">
+              <h2>对战设置</h2>
+              <span class="badge flag">白旗 / 红旗</span>
+            </div>
+            <div id="flagSetupBoard" class="flag-setup-board"></div>
+            <p id="flagMissionText" class="caption">先选是单人练习还是电脑竞速，再开始这场飘飘举旗。</p>
+          </section>
+
+          <section class="photo-card flag-only">
+            <div class="card-head">
+              <h2>实时判定</h2>
+              <span class="badge soft">掉下去警告</span>
+            </div>
+
+            <div class="meter-stack">
+              <div class="meter-head">
+                <span>当前模式</span>
+                <strong id="flagModeText">电脑竞速</strong>
+              </div>
+
+              <div class="meter-head">
+                <span>完成轮数</span>
+                <strong id="flagRoundText">0 / 7</strong>
+              </div>
+
+              <div class="meter-head">
+                <span>你的反应</span>
+                <strong id="flagReactionText">待命</strong>
+              </div>
+
+              <div class="meter-head">
+                <span>电脑反应</span>
+                <strong id="flagRivalText">未开启</strong>
+              </div>
+            </div>
+
+            <div id="flagLog" class="log-list"></div>
+          </section>
+
+          <section class="photo-card tank-only">
+            <div class="card-head">
+              <h2>作战装备</h2>
+              <span class="badge tank">盾牌 / 光剑</span>
+            </div>
+
+            <div class="meter-stack">
+              <div class="meter-head">
+                <span>盾牌状态</span>
+                <strong id="tankShieldText">待命</strong>
+              </div>
+
+              <div class="meter-head">
+                <span>激光剑状态</span>
+                <strong id="tankSwordText">待命</strong>
+              </div>
+
+              <div class="meter-head">
+                <span>Boss 进度</span>
+                <strong id="tankBossText">未出现</strong>
+              </div>
+
+              <div class="meter-head">
+                <span>终点距离</span>
+                <strong id="tankDistanceText">0 m</strong>
+              </div>
+            </div>
+
+            <p id="tankMissionText" class="caption">火柴人会一直往前走。跳坦克、跳炮弹，或者用盾牌硬挡住炮弹。</p>
+          </section>
+
+          <section class="photo-card tank-only">
+            <div class="card-head">
+              <h2>战况播报</h2>
+              <span class="badge soft">5 条命</span>
+            </div>
+
+            <div class="meter-stack">
+              <div class="meter-head">
+                <span>剩余生命</span>
+                <strong id="tankLivesText">5</strong>
+              </div>
+
+              <div class="meter-head">
+                <span>坦克积分</span>
+                <strong id="tankScoreText">0</strong>
+              </div>
+
+              <div class="meter-head">
+                <span>当前阶段</span>
+                <strong id="tankPhaseText">平原推进</strong>
+              </div>
+
+              <div class="meter-head">
+                <span>连续格挡</span>
+                <strong id="tankBlockText">0</strong>
+              </div>
+            </div>
+
+            <div id="tankLog" class="log-list"></div>
+          </section>
+
+          <section class="control-card">
+            <div class="score-row">
+              <div class="score-chip">
+                <span id="chipLabelOne">本次评分</span>
+                <strong id="chipValueOne">0</strong>
+              </div>
+              <div class="score-chip">
+                <span id="chipLabelTwo">最高单拍</span>
+                <strong id="chipValueTwo">0</strong>
+              </div>
+              <div class="score-chip">
+                <span id="chipLabelThree">本关拍摄</span>
+                <strong id="chipValueThree">0</strong>
+              </div>
+            </div>
+
+            <p id="statusText" class="status">
+              对准目标照片，等画面完全一致时按下快门。
+            </p>
+
+            <div class="button-row">
+              <button id="actionPrimary" class="button primary" type="button">快门拍照</button>
+              <button id="actionSecondary" class="button" type="button">重抽目标</button>
+              <button id="actionTertiary" class="button accent" type="button" disabled>下一张目标</button>
+            </div>
+
+            <ul id="rulesList" class="rules"></ul>
+          </section>
+        </aside>
+      </main>
+    </div>
+
+    <script src="script.js"></script>
+  </body>
+</html>

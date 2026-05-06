@@ -1,0 +1,70 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630" role="img" aria-label="安仔小游戏乐园分享图">
+  <defs>
+    <linearGradient id="sky" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#ffbe73" />
+      <stop offset="48%" stop-color="#ff8f61" />
+      <stop offset="100%" stop-color="#ff6177" />
+    </linearGradient>
+    <linearGradient id="panel" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="rgba(255,255,255,0.97)" />
+      <stop offset="100%" stop-color="rgba(255,244,229,0.92)" />
+    </linearGradient>
+  </defs>
+
+  <rect width="1200" height="630" fill="url(#sky)" />
+  <circle cx="970" cy="126" r="72" fill="rgba(255,244,187,0.55)" />
+  <ellipse cx="196" cy="118" rx="140" ry="36" fill="rgba(255,255,255,0.45)" />
+  <ellipse cx="876" cy="172" rx="170" ry="40" fill="rgba(255,255,255,0.28)" />
+
+  <rect x="64" y="58" width="1072" height="514" rx="40" fill="url(#panel)" />
+  <rect x="84" y="78" width="1032" height="474" rx="30" fill="#1f3146" opacity="0.08" />
+
+  <text x="112" y="142" font-family="'Trebuchet MS', 'Avenir Next', sans-serif" font-size="34" font-weight="700" fill="#b94b2a">Anzai Mini Games</text>
+  <text x="112" y="228" font-family="'Trebuchet MS', 'Avenir Next', sans-serif" font-size="78" font-weight="800" fill="#1f2733">安仔小游戏乐园</text>
+  <text x="112" y="286" font-family="'Trebuchet MS', 'Avenir Next', sans-serif" font-size="34" fill="#425468">8 个小游戏，一打开网页就能直接玩</text>
+
+  <g font-family="'Trebuchet MS', 'Avenir Next', sans-serif" font-size="28" font-weight="700" fill="#ffffff">
+    <rect x="112" y="338" width="168" height="64" rx="22" fill="#ee6a56" />
+    <text x="150" y="379">拍照游戏</text>
+    <rect x="300" y="338" width="168" height="64" rx="22" fill="#55a6ff" />
+    <text x="338" y="379">追逐躲避</text>
+    <rect x="488" y="338" width="168" height="64" rx="22" fill="#62be87" />
+    <text x="526" y="379">找不同</text>
+    <rect x="676" y="338" width="168" height="64" rx="22" fill="#f0a842" />
+    <text x="714" y="379">金币猜猜猜</text>
+
+    <rect x="112" y="424" width="168" height="64" rx="22" fill="#8d75ff" />
+    <text x="150" y="465">小车冲冲冲</text>
+    <rect x="300" y="424" width="168" height="64" rx="22" fill="#ff7292" />
+    <text x="338" y="465">拳击乱斗</text>
+    <rect x="488" y="424" width="168" height="64" rx="22" fill="#e15757" />
+    <text x="526" y="465">飘飘举旗</text>
+    <rect x="676" y="424" width="204" height="64" rx="22" fill="#334d5d" />
+    <text x="714" y="465">火柴人大战坦克</text>
+  </g>
+
+  <g transform="translate(945 278)">
+    <circle cx="0" cy="-44" r="28" fill="#fff7e9" />
+    <path d="M0 -16 L0 92" stroke="#fff7e9" stroke-width="12" stroke-linecap="round" />
+    <path d="M0 12 L-42 40" stroke="#fff7e9" stroke-width="12" stroke-linecap="round" />
+    <path d="M0 12 L48 -6" stroke="#fff7e9" stroke-width="12" stroke-linecap="round" />
+    <path d="M0 92 L-34 140" stroke="#fff7e9" stroke-width="12" stroke-linecap="round" />
+    <path d="M0 92 L28 145" stroke="#fff7e9" stroke-width="12" stroke-linecap="round" />
+    <ellipse cx="95" cy="126" rx="102" ry="26" fill="rgba(24,35,45,0.18)" />
+    <g transform="translate(62 58)">
+      <rect x="-54" y="34" width="120" height="30" rx="12" fill="#243747" />
+      <rect x="-66" y="2" width="146" height="44" rx="16" fill="#5a7d4c" />
+      <rect x="-24" y="-16" width="72" height="34" rx="14" fill="#6d935c" />
+      <path d="M50 4 L92 -8" stroke="#2e4337" stroke-width="10" stroke-linecap="round" />
+    </g>
+    <g transform="translate(-16 36)">
+      <rect x="0" y="-10" width="16" height="82" rx="6" fill="#233447" />
+      <path d="M16 -8 L72 10 L16 28 Z" fill="#ffffff" />
+      <path d="M16 28 L78 50 L16 68 Z" fill="#ef5757" />
+    </g>
+  </g>
+
+  <text x="112" y="530" font-family="'Trebuchet MS', 'Avenir Next', sans-serif" font-size="24" fill="#5d6c7d">
+    浏览器打开就能玩，适合直接部署成公开链接分享给别人
+  </text>
+</svg>

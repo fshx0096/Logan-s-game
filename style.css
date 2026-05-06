@@ -1,0 +1,1763 @@
+:root {
+  --bg-top: #f6a44f;
+  --bg-bottom: #f7efe1;
+  --ink: #27211d;
+  --panel: rgba(255, 248, 236, 0.88);
+  --panel-strong: rgba(255, 244, 226, 0.94);
+  --line: rgba(91, 54, 14, 0.18);
+  --shadow: 0 24px 64px rgba(102, 52, 13, 0.18);
+  --accent: #d94823;
+  --accent-2: #ffbf47;
+  --mint: #3ca36d;
+  --red: #c5372d;
+  --blue: #7bc5ff;
+  --radius-xl: 28px;
+  --radius-lg: 22px;
+  --radius-md: 16px;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  min-height: 100%;
+}
+
+body {
+  font-family: "Avenir Next", "Trebuchet MS", "PingFang SC", "Microsoft YaHei", sans-serif;
+  color: var(--ink);
+  background:
+    radial-gradient(circle at top left, rgba(255, 247, 181, 0.85), transparent 24%),
+    radial-gradient(circle at right 14% top 22%, rgba(244, 118, 62, 0.2), transparent 28%),
+    linear-gradient(180deg, var(--bg-top) 0%, #f4c877 24%, var(--bg-bottom) 100%);
+  transition: background 360ms ease, color 240ms ease;
+}
+
+body[data-chapter="chase"] {
+  color: #eff5ff;
+  background:
+    radial-gradient(circle at 16% 18%, rgba(122, 197, 255, 0.22), transparent 18%),
+    radial-gradient(circle at 78% 12%, rgba(241, 96, 112, 0.16), transparent 24%),
+    linear-gradient(180deg, #11233d 0%, #0f1830 38%, #08111e 100%);
+}
+
+body[data-chapter="oddity"] {
+  color: #2a2118;
+  background:
+    radial-gradient(circle at 18% 18%, rgba(255, 245, 152, 0.46), transparent 18%),
+    radial-gradient(circle at 82% 16%, rgba(104, 220, 217, 0.22), transparent 24%),
+    linear-gradient(180deg, #ffd36e 0%, #ffc56f 28%, #f7efe1 100%);
+}
+
+body[data-chapter="coins"] {
+  color: #3f2a0f;
+  background:
+    radial-gradient(circle at 16% 18%, rgba(255, 240, 154, 0.48), transparent 20%),
+    radial-gradient(circle at 82% 14%, rgba(92, 204, 196, 0.22), transparent 24%),
+    linear-gradient(180deg, #ffd86d 0%, #ffbf63 30%, #f8efe0 100%);
+}
+
+body[data-chapter="race"] {
+  color: #122535;
+  background:
+    radial-gradient(circle at 18% 18%, rgba(124, 214, 255, 0.28), transparent 20%),
+    radial-gradient(circle at 82% 16%, rgba(255, 189, 111, 0.2), transparent 26%),
+    linear-gradient(180deg, #6fc6ff 0%, #8ce3da 28%, #f2efe6 100%);
+}
+
+body[data-chapter="boxing"] {
+  color: #2a1736;
+  background:
+    radial-gradient(circle at 18% 18%, rgba(255, 153, 153, 0.22), transparent 20%),
+    radial-gradient(circle at 82% 16%, rgba(112, 204, 255, 0.2), transparent 26%),
+    linear-gradient(180deg, #ffbf8c 0%, #ff8eb2 28%, #f5edf6 100%);
+}
+
+body[data-chapter="flag"] {
+  color: #16324a;
+  background:
+    radial-gradient(circle at 18% 18%, rgba(255, 249, 208, 0.32), transparent 18%),
+    radial-gradient(circle at 82% 16%, rgba(123, 199, 255, 0.22), transparent 24%),
+    linear-gradient(180deg, #7fcaff 0%, #b7efff 34%, #ffe3ac 100%);
+}
+
+body[data-chapter="tank"] {
+  color: #233343;
+  background:
+    radial-gradient(circle at 18% 18%, rgba(255, 239, 167, 0.28), transparent 18%),
+    radial-gradient(circle at 82% 16%, rgba(126, 205, 255, 0.2), transparent 24%),
+    linear-gradient(180deg, #7cc7ff 0%, #d6f3ff 34%, #e4b27f 100%);
+}
+
+body[data-chapter="menu"] .game-only {
+  display: none;
+}
+
+body:not([data-chapter="menu"]) .menu-only {
+  display: none;
+}
+
+body:not([data-chapter="photo"]) .photo-only,
+body:not([data-chapter="chase"]) .chase-only,
+body:not([data-chapter="oddity"]) .odd-only,
+body:not([data-chapter="coins"]) .coin-only,
+body:not([data-chapter="race"]) .race-only,
+body:not([data-chapter="boxing"]) .boxing-only,
+body:not([data-chapter="flag"]) .flag-only,
+body:not([data-chapter="tank"]) .tank-only {
+  display: none;
+}
+
+body[data-chapter="chase"] .viewfinder,
+body[data-chapter="oddity"] .viewfinder,
+body[data-chapter="coins"] .viewfinder,
+body[data-chapter="race"] .viewfinder,
+body[data-chapter="boxing"] .viewfinder,
+body[data-chapter="flag"] .viewfinder,
+body[data-chapter="tank"] .viewfinder {
+  display: none;
+}
+
+.shell {
+  width: min(1380px, calc(100vw - 32px));
+  margin: 24px auto 40px;
+}
+
+.hero {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 20px;
+  align-items: start;
+  margin-bottom: 18px;
+}
+
+.hero-copy {
+  padding: 8px 6px 0;
+}
+
+.eyebrow {
+  margin: 0 0 10px;
+  font-size: 0.8rem;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: rgba(72, 40, 12, 0.72);
+}
+
+body[data-chapter="chase"] .eyebrow {
+  color: rgba(207, 228, 255, 0.72);
+}
+
+body[data-chapter="oddity"] .eyebrow {
+  color: rgba(94, 64, 23, 0.72);
+}
+
+body[data-chapter="coins"] .eyebrow {
+  color: rgba(102, 67, 18, 0.72);
+}
+
+body[data-chapter="race"] .eyebrow {
+  color: rgba(14, 59, 84, 0.74);
+}
+
+body[data-chapter="boxing"] .eyebrow {
+  color: rgba(104, 39, 94, 0.74);
+}
+
+body[data-chapter="flag"] .eyebrow {
+  color: rgba(18, 72, 101, 0.72);
+}
+
+body[data-chapter="tank"] .eyebrow {
+  color: rgba(45, 67, 86, 0.72);
+}
+
+h1 {
+  margin: 0;
+  font-size: clamp(2.1rem, 3vw, 3.2rem);
+  line-height: 0.95;
+}
+
+body[data-chapter="chase"] h1 {
+  color: #f4f8ff;
+}
+
+.lede {
+  max-width: 760px;
+  margin: 14px 0 0;
+  font-size: 1.02rem;
+  line-height: 1.7;
+  color: rgba(39, 33, 29, 0.84);
+}
+
+body[data-chapter="chase"] .lede {
+  color: rgba(235, 243, 255, 0.82);
+}
+
+body[data-chapter="oddity"] .lede {
+  color: rgba(58, 36, 14, 0.8);
+}
+
+body[data-chapter="coins"] .lede {
+  color: rgba(73, 45, 15, 0.82);
+}
+
+body[data-chapter="race"] .lede {
+  color: rgba(18, 45, 65, 0.82);
+}
+
+body[data-chapter="boxing"] .lede {
+  color: rgba(71, 31, 82, 0.82);
+}
+
+body[data-chapter="flag"] .lede {
+  color: rgba(23, 65, 92, 0.82);
+}
+
+body[data-chapter="tank"] .lede {
+  color: rgba(47, 63, 81, 0.82);
+}
+
+.hero-stats {
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+}
+
+.pill {
+  min-width: 118px;
+  padding: 14px 16px;
+  border: 1px solid rgba(91, 54, 14, 0.14);
+  border-radius: 999px;
+  background: rgba(255, 247, 233, 0.74);
+  box-shadow: 0 10px 28px rgba(126, 70, 24, 0.1);
+  backdrop-filter: blur(10px);
+}
+
+.pill-button {
+  appearance: none;
+  min-width: auto;
+  font: inherit;
+  font-weight: 700;
+  color: #472714;
+  cursor: pointer;
+}
+
+body[data-chapter="chase"] .pill {
+  background: rgba(14, 25, 42, 0.68);
+  border-color: rgba(186, 216, 255, 0.14);
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.28);
+}
+
+body[data-chapter="oddity"] .pill {
+  background: rgba(255, 249, 236, 0.82);
+  border-color: rgba(126, 86, 22, 0.12);
+}
+
+body[data-chapter="coins"] .pill {
+  background: rgba(255, 248, 229, 0.84);
+  border-color: rgba(146, 98, 19, 0.12);
+}
+
+body[data-chapter="race"] .pill {
+  background: rgba(242, 250, 255, 0.82);
+  border-color: rgba(18, 92, 126, 0.12);
+}
+
+body[data-chapter="boxing"] .pill {
+  background: rgba(255, 246, 252, 0.84);
+  border-color: rgba(132, 66, 118, 0.12);
+}
+
+body[data-chapter="flag"] .pill {
+  background: rgba(244, 252, 255, 0.84);
+  border-color: rgba(38, 114, 148, 0.12);
+}
+
+body[data-chapter="tank"] .pill {
+  background: rgba(247, 252, 255, 0.84);
+  border-color: rgba(65, 96, 122, 0.12);
+}
+
+.pill span {
+  display: block;
+  font-size: 0.76rem;
+  color: rgba(72, 40, 12, 0.72);
+}
+
+body[data-chapter="chase"] .pill span {
+  color: rgba(214, 229, 255, 0.72);
+}
+
+body[data-chapter="oddity"] .pill span {
+  color: rgba(82, 54, 20, 0.68);
+}
+
+body[data-chapter="coins"] .pill span {
+  color: rgba(92, 59, 18, 0.68);
+}
+
+body[data-chapter="race"] .pill span {
+  color: rgba(18, 71, 98, 0.68);
+}
+
+body[data-chapter="boxing"] .pill span {
+  color: rgba(105, 48, 94, 0.68);
+}
+
+body[data-chapter="flag"] .pill span {
+  color: rgba(26, 92, 120, 0.68);
+}
+
+body[data-chapter="tank"] .pill span {
+  color: rgba(58, 76, 95, 0.68);
+}
+
+.pill strong {
+  display: block;
+  margin-top: 4px;
+  font-size: 1.1rem;
+}
+
+body[data-chapter="chase"] .pill strong {
+  color: #f8fbff;
+}
+
+body[data-chapter="oddity"] .pill strong {
+  color: #4b2f11;
+}
+
+body[data-chapter="coins"] .pill strong {
+  color: #54330f;
+}
+
+body[data-chapter="race"] .pill strong {
+  color: #12374d;
+}
+
+body[data-chapter="boxing"] .pill strong {
+  color: #5d2a57;
+}
+
+body[data-chapter="flag"] .pill strong {
+  color: #184560;
+}
+
+body[data-chapter="tank"] .pill strong {
+  color: #30465b;
+}
+
+.game-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.55fr) minmax(300px, 0.9fr);
+  gap: 18px;
+}
+
+.menu-screen {
+  display: grid;
+  gap: 18px;
+}
+
+.menu-intro-card,
+.choice-card {
+  border: 1px solid var(--line);
+  border-radius: var(--radius-xl);
+  background: rgba(255, 248, 236, 0.88);
+  box-shadow: var(--shadow);
+  backdrop-filter: blur(10px);
+}
+
+.menu-intro-card {
+  padding: 22px 24px;
+}
+
+.menu-kicker,
+.choice-tag {
+  margin: 0 0 8px;
+  font-size: 0.78rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: rgba(72, 40, 12, 0.68);
+}
+
+.menu-intro-card h2,
+.choice-card h3 {
+  margin: 0;
+}
+
+.menu-intro-card p:last-child,
+.choice-card p {
+  margin-bottom: 0;
+  line-height: 1.65;
+  color: rgba(39, 33, 29, 0.82);
+}
+
+.choice-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 18px;
+}
+
+.choice-card {
+  padding: 22px;
+}
+
+.choice-card.chase-card {
+  background:
+    radial-gradient(circle at top right, rgba(123, 197, 255, 0.18), transparent 26%),
+    rgba(255, 248, 236, 0.92);
+}
+
+.choice-card.odd-card {
+  background:
+    radial-gradient(circle at top right, rgba(255, 245, 152, 0.42), transparent 26%),
+    rgba(255, 248, 236, 0.94);
+}
+
+.choice-card.coin-card {
+  background:
+    radial-gradient(circle at top right, rgba(121, 221, 191, 0.28), transparent 28%),
+    radial-gradient(circle at left 18% bottom 16%, rgba(255, 215, 124, 0.38), transparent 26%),
+    rgba(255, 248, 236, 0.94);
+}
+
+.choice-card.race-card {
+  background:
+    radial-gradient(circle at top right, rgba(128, 215, 255, 0.28), transparent 28%),
+    radial-gradient(circle at left 12% bottom 16%, rgba(255, 171, 95, 0.28), transparent 26%),
+    rgba(248, 251, 252, 0.96);
+}
+
+.choice-card.boxing-card {
+  background:
+    radial-gradient(circle at top right, rgba(255, 155, 182, 0.28), transparent 28%),
+    radial-gradient(circle at left 12% bottom 16%, rgba(131, 197, 255, 0.22), transparent 26%),
+    rgba(252, 247, 251, 0.96);
+}
+
+.choice-card.flag-card {
+  background:
+    radial-gradient(circle at top right, rgba(123, 199, 255, 0.28), transparent 28%),
+    radial-gradient(circle at left 12% bottom 18%, rgba(255, 214, 111, 0.28), transparent 28%),
+    rgba(246, 252, 255, 0.96);
+}
+
+.choice-card.tank-card {
+  background:
+    radial-gradient(circle at top right, rgba(123, 203, 255, 0.24), transparent 28%),
+    radial-gradient(circle at left 12% bottom 18%, rgba(241, 150, 84, 0.22), transparent 28%),
+    rgba(248, 251, 255, 0.96);
+}
+
+.menu-points {
+  margin: 16px 0 0;
+  padding-left: 18px;
+  line-height: 1.65;
+  color: rgba(54, 30, 13, 0.82);
+}
+
+.menu-button {
+  width: 100%;
+  margin-top: 18px;
+}
+
+.stage-card,
+.photo-card,
+.control-card {
+  border: 1px solid var(--line);
+  border-radius: var(--radius-xl);
+  background: var(--panel);
+  box-shadow: var(--shadow);
+  backdrop-filter: blur(10px);
+}
+
+body[data-chapter="chase"] .stage-card,
+body[data-chapter="chase"] .photo-card,
+body[data-chapter="chase"] .control-card {
+  color: #edf5ff;
+  background: rgba(13, 22, 36, 0.78);
+  border-color: rgba(173, 208, 255, 0.12);
+  box-shadow: 0 28px 68px rgba(0, 0, 0, 0.35);
+}
+
+body[data-chapter="oddity"] .stage-card,
+body[data-chapter="oddity"] .photo-card,
+body[data-chapter="oddity"] .control-card {
+  color: #4a2f14;
+  background: rgba(255, 250, 236, 0.82);
+  border-color: rgba(138, 93, 21, 0.12);
+}
+
+body[data-chapter="coins"] .stage-card,
+body[data-chapter="coins"] .photo-card,
+body[data-chapter="coins"] .control-card {
+  color: #4b2f11;
+  background: rgba(255, 249, 232, 0.84);
+  border-color: rgba(146, 98, 19, 0.12);
+}
+
+body[data-chapter="race"] .stage-card,
+body[data-chapter="race"] .photo-card,
+body[data-chapter="race"] .control-card {
+  color: #123345;
+  background: rgba(245, 252, 255, 0.84);
+  border-color: rgba(18, 92, 126, 0.12);
+}
+
+body[data-chapter="boxing"] .stage-card,
+body[data-chapter="boxing"] .photo-card,
+body[data-chapter="boxing"] .control-card {
+  color: #4e2458;
+  background: rgba(255, 247, 252, 0.84);
+  border-color: rgba(132, 66, 118, 0.12);
+}
+
+body[data-chapter="flag"] .stage-card,
+body[data-chapter="flag"] .photo-card,
+body[data-chapter="flag"] .control-card {
+  color: #183f59;
+  background: rgba(246, 252, 255, 0.84);
+  border-color: rgba(38, 114, 148, 0.12);
+}
+
+body[data-chapter="tank"] .stage-card,
+body[data-chapter="tank"] .photo-card,
+body[data-chapter="tank"] .control-card {
+  color: #2c3f52;
+  background: rgba(248, 251, 255, 0.84);
+  border-color: rgba(65, 96, 122, 0.12);
+}
+
+.stage-card {
+  padding: 18px;
+}
+
+.stage-head,
+.card-head,
+.meter-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.card-head h2 {
+  margin: 0;
+  font-size: 1.02rem;
+}
+
+.live-tag,
+.badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 7px 12px;
+  border-radius: 999px;
+  font-size: 0.78rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.live-tag {
+  color: white;
+  background: linear-gradient(135deg, #d02f2d, #f16b40);
+}
+
+body[data-chapter="chase"] .live-tag {
+  background: linear-gradient(135deg, #3d6fff, #82b9ff);
+}
+
+body[data-chapter="oddity"] .live-tag {
+  background: linear-gradient(135deg, #ff9857, #ffdf73);
+}
+
+body[data-chapter="coins"] .live-tag {
+  background: linear-gradient(135deg, #f18a3a, #ffd45f);
+}
+
+body[data-chapter="race"] .live-tag {
+  background: linear-gradient(135deg, #1f88c9, #4ce0b2);
+}
+
+body[data-chapter="boxing"] .live-tag {
+  background: linear-gradient(135deg, #e2557f, #8c72ff);
+}
+
+body[data-chapter="flag"] .live-tag {
+  background: linear-gradient(135deg, #1f88c9, #f29149);
+}
+
+body[data-chapter="tank"] .live-tag {
+  background: linear-gradient(135deg, #495f73, #f08b44);
+}
+
+.level-name {
+  font-size: 0.96rem;
+  font-weight: 700;
+  color: rgba(54, 30, 13, 0.78);
+}
+
+body[data-chapter="chase"] .level-name {
+  color: rgba(230, 241, 255, 0.82);
+}
+
+body[data-chapter="oddity"] .level-name {
+  color: rgba(78, 52, 19, 0.82);
+}
+
+body[data-chapter="coins"] .level-name {
+  color: rgba(84, 54, 17, 0.82);
+}
+
+body[data-chapter="race"] .level-name {
+  color: rgba(17, 63, 87, 0.82);
+}
+
+body[data-chapter="boxing"] .level-name {
+  color: rgba(87, 34, 94, 0.82);
+}
+
+body[data-chapter="flag"] .level-name {
+  color: rgba(22, 72, 97, 0.82);
+}
+
+body[data-chapter="tank"] .level-name {
+  color: rgba(52, 73, 91, 0.82);
+}
+.badge {
+  color: #5b2e11;
+  background: rgba(255, 191, 71, 0.32);
+}
+
+.badge.soft {
+  background: rgba(60, 163, 109, 0.18);
+}
+
+.badge.ghost {
+  color: #e6f2ff;
+  background: rgba(123, 197, 255, 0.2);
+}
+
+.badge.spin {
+  color: #6f4a11;
+  background: rgba(255, 223, 115, 0.34);
+}
+
+.badge.coin {
+  color: #5c380c;
+  background: rgba(118, 213, 173, 0.24);
+}
+
+.badge.race {
+  color: #124562;
+  background: rgba(106, 205, 228, 0.24);
+}
+
+.badge.boxing {
+  color: #6e2d6b;
+  background: rgba(236, 138, 183, 0.24);
+}
+
+.badge.flag {
+  color: #175272;
+  background: rgba(123, 199, 255, 0.24);
+}
+
+.badge.tank {
+  color: #324a62;
+  background: rgba(116, 170, 208, 0.24);
+}
+
+body[data-chapter="chase"] .badge {
+  color: #f2f8ff;
+  background: rgba(255, 220, 133, 0.14);
+}
+
+body[data-chapter="chase"] .badge.soft {
+  background: rgba(76, 181, 142, 0.16);
+}
+
+body[data-chapter="oddity"] .badge,
+body[data-chapter="oddity"] .badge.soft,
+body[data-chapter="oddity"] .badge.spin {
+  color: #5b390e;
+}
+
+body[data-chapter="coins"] .badge,
+body[data-chapter="coins"] .badge.soft,
+body[data-chapter="coins"] .badge.coin {
+  color: #5a3810;
+}
+
+body[data-chapter="race"] .badge,
+body[data-chapter="race"] .badge.soft,
+body[data-chapter="race"] .badge.race {
+  color: #124562;
+}
+
+body[data-chapter="boxing"] .badge,
+body[data-chapter="boxing"] .badge.soft,
+body[data-chapter="boxing"] .badge.boxing {
+  color: #6a2c67;
+}
+
+body[data-chapter="flag"] .badge,
+body[data-chapter="flag"] .badge.soft,
+body[data-chapter="flag"] .badge.flag {
+  color: #175272;
+}
+
+body[data-chapter="tank"] .badge,
+body[data-chapter="tank"] .badge.soft,
+body[data-chapter="tank"] .badge.tank {
+  color: #314960;
+}
+
+.stage-frame {
+  position: relative;
+  margin-top: 16px;
+  overflow: hidden;
+  border-radius: 24px;
+  border: 1px solid rgba(255, 255, 255, 0.36);
+  background: rgba(38, 24, 18, 0.22);
+}
+
+body[data-chapter="chase"] .stage-frame {
+  border-color: rgba(215, 234, 255, 0.18);
+  background: rgba(3, 7, 16, 0.42);
+}
+
+body[data-chapter="oddity"] .stage-frame {
+  border-color: rgba(255, 246, 216, 0.44);
+  background: rgba(255, 238, 196, 0.28);
+}
+
+body[data-chapter="coins"] .stage-frame {
+  border-color: rgba(255, 244, 208, 0.44);
+  background: rgba(255, 233, 186, 0.32);
+}
+
+body[data-chapter="race"] .stage-frame {
+  border-color: rgba(223, 247, 255, 0.42);
+  background: rgba(192, 238, 245, 0.28);
+}
+
+body[data-chapter="boxing"] .stage-frame {
+  border-color: rgba(255, 228, 244, 0.42);
+  background: rgba(245, 206, 230, 0.24);
+}
+
+body[data-chapter="flag"] .stage-frame {
+  border-color: rgba(230, 247, 255, 0.52);
+  background: rgba(218, 244, 255, 0.34);
+}
+
+body[data-chapter="tank"] .stage-frame {
+  border-color: rgba(240, 247, 255, 0.52);
+  background: rgba(216, 236, 249, 0.34);
+}
+
+.stage-frame canvas,
+.photo-card canvas {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.flash {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0;
+  background: rgba(255, 255, 255, 0.92);
+  transition: opacity 120ms ease;
+}
+
+.flash.active {
+  opacity: 1;
+}
+
+.viewfinder {
+  position: absolute;
+  width: 68px;
+  height: 68px;
+  border-color: rgba(255, 246, 214, 0.85);
+  pointer-events: none;
+}
+
+.viewfinder-a {
+  top: 18px;
+  left: 18px;
+  border-top: 4px solid;
+  border-left: 4px solid;
+  border-top-left-radius: 18px;
+}
+
+.viewfinder-b {
+  top: 18px;
+  right: 18px;
+  border-top: 4px solid;
+  border-right: 4px solid;
+  border-top-right-radius: 18px;
+}
+
+.viewfinder-c {
+  bottom: 18px;
+  left: 18px;
+  border-bottom: 4px solid;
+  border-left: 4px solid;
+  border-bottom-left-radius: 18px;
+}
+
+.viewfinder-d {
+  right: 18px;
+  bottom: 18px;
+  border-right: 4px solid;
+  border-bottom: 4px solid;
+  border-bottom-right-radius: 18px;
+}
+
+.stage-legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px;
+  margin-top: 14px;
+  font-size: 0.92rem;
+  color: rgba(62, 38, 19, 0.74);
+}
+
+body[data-chapter="chase"] .stage-legend {
+  color: rgba(229, 241, 255, 0.74);
+}
+
+body[data-chapter="oddity"] .stage-legend {
+  color: rgba(92, 60, 21, 0.74);
+}
+
+body[data-chapter="coins"] .stage-legend {
+  color: rgba(98, 62, 18, 0.76);
+}
+
+body[data-chapter="race"] .stage-legend {
+  color: rgba(16, 74, 103, 0.76);
+}
+
+body[data-chapter="boxing"] .stage-legend {
+  color: rgba(98, 41, 95, 0.76);
+}
+
+body[data-chapter="flag"] .stage-legend {
+  color: rgba(24, 86, 112, 0.76);
+}
+
+body[data-chapter="tank"] .stage-legend {
+  color: rgba(56, 79, 98, 0.76);
+}
+
+.stage-legend span {
+  display: inline-flex;
+  align-items: center;
+}
+
+.legend-dot {
+  display: inline-block;
+  width: 10px;
+  height: 10px;
+  margin-right: 8px;
+  border-radius: 50%;
+  background: var(--mint);
+}
+
+.legend-dot.amber {
+  background: var(--accent-2);
+}
+
+.legend-dot.red {
+  background: var(--red);
+}
+
+.legend-dot.blue {
+  background: var(--blue);
+}
+
+.panel-stack {
+  display: grid;
+  gap: 18px;
+}
+
+.photo-card,
+.control-card {
+  padding: 16px;
+}
+
+.photo-card canvas {
+  margin-top: 12px;
+  border-radius: 20px;
+  border: 1px solid rgba(91, 54, 14, 0.12);
+  background: #fffaf0;
+}
+
+body[data-chapter="chase"] .photo-card canvas {
+  border-color: rgba(177, 210, 255, 0.12);
+  background: rgba(8, 16, 28, 0.86);
+}
+
+.caption {
+  min-height: 2.8em;
+  margin: 12px 4px 0;
+  font-size: 0.92rem;
+  line-height: 1.45;
+  color: rgba(54, 30, 13, 0.78);
+}
+
+body[data-chapter="chase"] .caption {
+  color: rgba(230, 241, 255, 0.78);
+}
+
+body[data-chapter="oddity"] .caption {
+  color: rgba(82, 54, 20, 0.78);
+}
+
+body[data-chapter="coins"] .caption {
+  color: rgba(86, 55, 18, 0.8);
+}
+
+body[data-chapter="race"] .caption {
+  color: rgba(18, 68, 94, 0.8);
+}
+
+body[data-chapter="boxing"] .caption {
+  color: rgba(92, 36, 90, 0.8);
+}
+
+body[data-chapter="flag"] .caption {
+  color: rgba(26, 89, 115, 0.8);
+}
+
+body[data-chapter="tank"] .caption {
+  color: rgba(56, 79, 98, 0.8);
+}
+
+.score-row {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.score-chip {
+  padding: 14px 12px;
+  border-radius: 18px;
+  background: var(--panel-strong);
+  border: 1px solid rgba(91, 54, 14, 0.12);
+}
+
+body[data-chapter="chase"] .score-chip {
+  background: rgba(18, 30, 48, 0.78);
+  border-color: rgba(177, 210, 255, 0.12);
+}
+
+body[data-chapter="oddity"] .score-chip {
+  background: rgba(255, 246, 222, 0.84);
+  border-color: rgba(138, 93, 21, 0.12);
+}
+
+body[data-chapter="coins"] .score-chip {
+  background: rgba(255, 244, 216, 0.84);
+  border-color: rgba(146, 98, 19, 0.12);
+}
+
+body[data-chapter="race"] .score-chip {
+  background: rgba(237, 248, 252, 0.88);
+  border-color: rgba(18, 92, 126, 0.12);
+}
+
+body[data-chapter="boxing"] .score-chip {
+  background: rgba(255, 239, 248, 0.88);
+  border-color: rgba(132, 66, 118, 0.12);
+}
+
+body[data-chapter="flag"] .score-chip {
+  background: rgba(236, 249, 255, 0.88);
+  border-color: rgba(38, 114, 148, 0.12);
+}
+
+body[data-chapter="tank"] .score-chip {
+  background: rgba(240, 247, 253, 0.88);
+  border-color: rgba(65, 96, 122, 0.12);
+}
+
+.score-chip span {
+  display: block;
+  font-size: 0.76rem;
+  color: rgba(72, 40, 12, 0.72);
+}
+
+body[data-chapter="chase"] .score-chip span {
+  color: rgba(214, 229, 255, 0.72);
+}
+
+body[data-chapter="oddity"] .score-chip span {
+  color: rgba(88, 57, 19, 0.68);
+}
+
+body[data-chapter="coins"] .score-chip span {
+  color: rgba(90, 57, 17, 0.7);
+}
+
+body[data-chapter="race"] .score-chip span {
+  color: rgba(18, 75, 103, 0.7);
+}
+
+body[data-chapter="boxing"] .score-chip span {
+  color: rgba(98, 40, 94, 0.7);
+}
+
+body[data-chapter="flag"] .score-chip span {
+  color: rgba(27, 92, 121, 0.7);
+}
+
+body[data-chapter="tank"] .score-chip span {
+  color: rgba(59, 78, 96, 0.7);
+}
+
+.score-chip strong {
+  display: block;
+  margin-top: 4px;
+  font-size: 1.28rem;
+}
+
+body[data-chapter="chase"] .score-chip strong {
+  color: #f4f8ff;
+}
+
+body[data-chapter="oddity"] .score-chip strong {
+  color: #4b2f11;
+}
+
+body[data-chapter="coins"] .score-chip strong {
+  color: #53320f;
+}
+
+body[data-chapter="race"] .score-chip strong {
+  color: #12384f;
+}
+
+body[data-chapter="boxing"] .score-chip strong {
+  color: #61295d;
+}
+
+body[data-chapter="flag"] .score-chip strong {
+  color: #1b4964;
+}
+
+body[data-chapter="tank"] .score-chip strong {
+  color: #30465b;
+}
+
+.status {
+  min-height: 4.2em;
+  margin: 16px 2px 0;
+  padding: 14px 16px;
+  border-radius: 18px;
+  background: linear-gradient(180deg, rgba(255, 247, 233, 0.92), rgba(255, 239, 212, 0.84));
+  border: 1px solid rgba(91, 54, 14, 0.12);
+  line-height: 1.6;
+}
+
+body[data-chapter="chase"] .status {
+  background: linear-gradient(180deg, rgba(20, 35, 57, 0.96), rgba(14, 24, 39, 0.82));
+  border-color: rgba(177, 210, 255, 0.12);
+  color: #eef5ff;
+}
+
+body[data-chapter="oddity"] .status {
+  background: linear-gradient(180deg, rgba(255, 248, 227, 0.96), rgba(255, 239, 204, 0.86));
+  border-color: rgba(138, 93, 21, 0.12);
+  color: #553410;
+}
+
+body[data-chapter="coins"] .status {
+  background: linear-gradient(180deg, rgba(255, 247, 224, 0.96), rgba(255, 238, 197, 0.88));
+  border-color: rgba(146, 98, 19, 0.12);
+  color: #553410;
+}
+
+body[data-chapter="race"] .status {
+  background: linear-gradient(180deg, rgba(238, 249, 253, 0.96), rgba(225, 244, 250, 0.88));
+  border-color: rgba(18, 92, 126, 0.12);
+  color: #123649;
+}
+
+body[data-chapter="boxing"] .status {
+  background: linear-gradient(180deg, rgba(255, 241, 248, 0.96), rgba(249, 227, 242, 0.88));
+  border-color: rgba(132, 66, 118, 0.12);
+  color: #5e275b;
+}
+
+body[data-chapter="flag"] .status {
+  background: linear-gradient(180deg, rgba(238, 249, 255, 0.96), rgba(222, 243, 252, 0.88));
+  border-color: rgba(38, 114, 148, 0.12);
+  color: #1b4b67;
+}
+
+body[data-chapter="tank"] .status {
+  background: linear-gradient(180deg, rgba(242, 248, 253, 0.96), rgba(230, 240, 248, 0.88));
+  border-color: rgba(65, 96, 122, 0.12);
+  color: #30465b;
+}
+
+.button-row {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+  margin-top: 16px;
+}
+
+.button {
+  appearance: none;
+  border: none;
+  border-radius: 16px;
+  padding: 14px 12px;
+  font: inherit;
+  font-weight: 700;
+  color: #472714;
+  background: rgba(255, 247, 233, 0.9);
+  border: 1px solid rgba(91, 54, 14, 0.12);
+  cursor: pointer;
+  transition: transform 140ms ease, box-shadow 140ms ease, opacity 140ms ease;
+}
+
+body[data-chapter="chase"] .button {
+  color: #edf5ff;
+  background: rgba(19, 31, 49, 0.88);
+  border-color: rgba(177, 210, 255, 0.12);
+}
+
+body[data-chapter="oddity"] .button {
+  color: #5a3810;
+  background: rgba(255, 248, 230, 0.9);
+  border-color: rgba(138, 93, 21, 0.12);
+}
+
+body[data-chapter="coins"] .button {
+  color: #5a3810;
+  background: rgba(255, 248, 227, 0.92);
+  border-color: rgba(146, 98, 19, 0.12);
+}
+
+body[data-chapter="race"] .button {
+  color: #123649;
+  background: rgba(242, 250, 255, 0.92);
+  border-color: rgba(18, 92, 126, 0.12);
+}
+
+body[data-chapter="boxing"] .button {
+  color: #5d2959;
+  background: rgba(255, 244, 250, 0.92);
+  border-color: rgba(132, 66, 118, 0.12);
+}
+
+body[data-chapter="flag"] .button {
+  color: #184560;
+  background: rgba(240, 249, 255, 0.92);
+  border-color: rgba(38, 114, 148, 0.12);
+}
+
+body[data-chapter="tank"] .button {
+  color: #30465b;
+  background: rgba(242, 248, 253, 0.92);
+  border-color: rgba(65, 96, 122, 0.12);
+}
+
+.button:hover:not(:disabled) {
+  transform: translateY(-1px);
+  box-shadow: 0 10px 22px rgba(107, 61, 22, 0.12);
+}
+
+body[data-chapter="chase"] .button:hover:not(:disabled) {
+  box-shadow: 0 12px 28px rgba(0, 0, 0, 0.28);
+}
+
+.button:disabled {
+  cursor: not-allowed;
+  opacity: 0.45;
+}
+
+.button.primary {
+  color: #fff9f4;
+  background: linear-gradient(135deg, #d94823, #f07a38);
+}
+
+body[data-chapter="chase"] .button.primary {
+  background: linear-gradient(135deg, #4f8fff, #7bc5ff);
+}
+
+body[data-chapter="oddity"] .button.primary {
+  color: #fff8ef;
+  background: linear-gradient(135deg, #ff934f, #ffcf57);
+}
+
+body[data-chapter="coins"] .button.primary {
+  color: #fff8ef;
+  background: linear-gradient(135deg, #ef8b3c, #ffc755);
+}
+
+body[data-chapter="race"] .button.primary {
+  color: #f6fcff;
+  background: linear-gradient(135deg, #1384cb, #28cfb0);
+}
+
+body[data-chapter="boxing"] .button.primary {
+  color: #fff7fb;
+  background: linear-gradient(135deg, #e2557f, #8c72ff);
+}
+
+body[data-chapter="flag"] .button.primary {
+  color: #f8fdff;
+  background: linear-gradient(135deg, #1f88c9, #7bc7ff);
+}
+
+body[data-chapter="tank"] .button.primary {
+  color: #fffaf4;
+  background: linear-gradient(135deg, #4c6174, #6f8aa0);
+}
+
+.button.accent {
+  background: linear-gradient(135deg, #ffdf82, #ffc246);
+}
+
+body[data-chapter="chase"] .button.accent {
+  color: #16253d;
+  background: linear-gradient(135deg, #ffd878, #ffb84e);
+}
+
+body[data-chapter="oddity"] .button.accent {
+  color: #fffaf0;
+  background: linear-gradient(135deg, #5dc5c4, #8be1d2);
+}
+
+body[data-chapter="coins"] .button.accent {
+  color: #17392f;
+  background: linear-gradient(135deg, #7ad2aa, #a8ecd8);
+}
+
+body[data-chapter="race"] .button.accent {
+  color: #fff8f0;
+  background: linear-gradient(135deg, #ee8d42, #ffc767);
+}
+
+body[data-chapter="boxing"] .button.accent {
+  color: #fff8f4;
+  background: linear-gradient(135deg, #ff9a56, #ffcf73);
+}
+
+body[data-chapter="flag"] .button.accent {
+  color: #fff8f1;
+  background: linear-gradient(135deg, #f29149, #ef5555);
+}
+
+body[data-chapter="tank"] .button.accent {
+  color: #fff9f1;
+  background: linear-gradient(135deg, #ef944b, #f0c16f);
+}
+
+.button.is-answer-correct {
+  color: #fffaf2;
+  background: linear-gradient(135deg, #2fbe75, #63dd9d);
+}
+
+.button.is-answer-wrong {
+  color: #fff7f2;
+  background: linear-gradient(135deg, #ea6a58, #ff9d7c);
+}
+
+.rules {
+  margin: 16px 0 0;
+  padding-left: 18px;
+  color: rgba(54, 30, 13, 0.8);
+  line-height: 1.65;
+}
+
+body[data-chapter="chase"] .rules {
+  color: rgba(230, 241, 255, 0.8);
+}
+
+body[data-chapter="oddity"] .rules {
+  color: rgba(88, 57, 19, 0.8);
+}
+
+body[data-chapter="coins"] .rules {
+  color: rgba(88, 57, 19, 0.82);
+}
+
+body[data-chapter="race"] .rules {
+  color: rgba(18, 72, 98, 0.82);
+}
+
+body[data-chapter="boxing"] .rules {
+  color: rgba(97, 37, 91, 0.82);
+}
+
+body[data-chapter="flag"] .rules {
+  color: rgba(26, 89, 115, 0.82);
+}
+
+body[data-chapter="tank"] .rules {
+  color: rgba(56, 79, 98, 0.82);
+}
+
+.meter-stack {
+  display: grid;
+  gap: 10px;
+  margin-top: 12px;
+}
+
+.meter-head {
+  font-size: 0.86rem;
+  color: rgba(54, 30, 13, 0.78);
+}
+
+body[data-chapter="chase"] .meter-head {
+  color: rgba(225, 239, 255, 0.76);
+}
+
+body[data-chapter="coins"] .meter-head {
+  color: rgba(90, 57, 17, 0.76);
+}
+
+body[data-chapter="race"] .meter-head {
+  color: rgba(18, 72, 98, 0.76);
+}
+
+body[data-chapter="boxing"] .meter-head {
+  color: rgba(97, 37, 91, 0.76);
+}
+
+body[data-chapter="flag"] .meter-head {
+  color: rgba(28, 95, 121, 0.76);
+}
+
+body[data-chapter="tank"] .meter-head {
+  color: rgba(59, 78, 96, 0.76);
+}
+
+.meter {
+  width: 100%;
+  height: 12px;
+  overflow: hidden;
+  border-radius: 999px;
+  background: rgba(84, 61, 35, 0.12);
+  border: 1px solid rgba(91, 54, 14, 0.08);
+}
+
+body[data-chapter="chase"] .meter {
+  background: rgba(255, 255, 255, 0.06);
+  border-color: rgba(177, 210, 255, 0.08);
+}
+
+.meter-fill {
+  width: 0;
+  height: 100%;
+  border-radius: inherit;
+  transition: width 140ms linear;
+}
+
+.meter-fill.amber {
+  background: linear-gradient(135deg, #ffe493, #ffbf47);
+}
+
+.meter-fill.red {
+  background: linear-gradient(135deg, #ff8f8f, #d94b4b);
+}
+
+.meter-fill.mint {
+  background: linear-gradient(135deg, #75deb3, #2e9a68);
+}
+
+.meter-fill.blue {
+  background: linear-gradient(135deg, #76d8ff, #4ca6ff);
+}
+
+.log-list {
+  display: grid;
+  gap: 8px;
+  margin-top: 14px;
+}
+
+.log-item {
+  padding: 10px 12px;
+  border-radius: 14px;
+  background: rgba(255, 250, 240, 0.68);
+  border: 1px solid rgba(91, 54, 14, 0.08);
+  line-height: 1.45;
+  font-size: 0.88rem;
+  color: rgba(63, 39, 20, 0.8);
+}
+
+body[data-chapter="chase"] .log-item {
+  background: rgba(18, 30, 48, 0.72);
+  border-color: rgba(177, 210, 255, 0.08);
+  color: rgba(235, 243, 255, 0.78);
+}
+
+body[data-chapter="oddity"] .log-item {
+  background: rgba(255, 246, 224, 0.76);
+  border-color: rgba(138, 93, 21, 0.08);
+  color: rgba(89, 57, 19, 0.82);
+}
+
+body[data-chapter="coins"] .log-item {
+  background: rgba(255, 245, 218, 0.78);
+  border-color: rgba(146, 98, 19, 0.08);
+  color: rgba(89, 57, 19, 0.82);
+}
+
+body[data-chapter="race"] .log-item {
+  background: rgba(236, 248, 252, 0.8);
+  border-color: rgba(18, 92, 126, 0.08);
+  color: rgba(18, 67, 93, 0.82);
+}
+
+body[data-chapter="boxing"] .log-item {
+  background: rgba(255, 236, 246, 0.8);
+  border-color: rgba(132, 66, 118, 0.08);
+  color: rgba(95, 38, 91, 0.82);
+}
+
+body[data-chapter="flag"] .log-item {
+  background: rgba(235, 248, 255, 0.82);
+  border-color: rgba(38, 114, 148, 0.08);
+  color: rgba(22, 72, 97, 0.82);
+}
+
+body[data-chapter="tank"] .log-item {
+  background: rgba(238, 246, 252, 0.82);
+  border-color: rgba(65, 96, 122, 0.08);
+  color: rgba(48, 70, 91, 0.82);
+}
+
+.odd-key-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+  margin-top: 14px;
+}
+
+.odd-key-grid span {
+  padding: 12px 14px;
+  border-radius: 14px;
+  background: rgba(255, 248, 227, 0.82);
+  border: 1px solid rgba(138, 93, 21, 0.1);
+  text-align: center;
+  font-weight: 700;
+  color: rgba(86, 55, 19, 0.82);
+}
+
+.coin-choice-preview {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+  margin-top: 14px;
+}
+
+.race-setup-grid {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 10px;
+  margin-top: 14px;
+}
+
+.boxing-setup-board {
+  display: grid;
+  gap: 14px;
+  margin-top: 14px;
+}
+
+.flag-setup-board {
+  display: grid;
+  gap: 12px;
+  margin-top: 14px;
+}
+
+.boxing-group {
+  display: grid;
+  gap: 8px;
+}
+
+.boxing-group-label {
+  font-size: 0.8rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: rgba(99, 40, 95, 0.68);
+}
+
+.boxing-chip-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.flag-chip-row {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.boxing-chip {
+  min-width: 74px;
+  padding: 10px 12px;
+  border-radius: 999px;
+  background: rgba(255, 241, 248, 0.88);
+  border: 1px solid rgba(132, 66, 118, 0.12);
+  color: rgba(95, 38, 91, 0.84);
+  text-align: center;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.boxing-chip.active {
+  background: linear-gradient(135deg, rgba(226, 85, 127, 0.18), rgba(140, 114, 255, 0.18));
+  border-color: rgba(140, 114, 255, 0.24);
+}
+
+.boxing-chip.focused {
+  box-shadow: 0 0 0 2px rgba(226, 85, 127, 0.22);
+}
+
+.boxing-chip.disabled {
+  opacity: 0.42;
+  cursor: default;
+}
+
+.flag-chip {
+  padding: 12px 12px;
+  border-radius: 18px;
+  border: 1px solid rgba(38, 114, 148, 0.12);
+  background: rgba(240, 249, 255, 0.9);
+  color: rgba(22, 72, 97, 0.84);
+  text-align: center;
+  font-weight: 700;
+  cursor: pointer;
+  transition: transform 140ms ease, box-shadow 140ms ease;
+}
+
+.flag-chip.white.active {
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.96), rgba(228, 243, 255, 0.96));
+  box-shadow: 0 0 0 2px rgba(123, 199, 255, 0.18);
+}
+
+.flag-chip.red.active {
+  color: #fff8f0;
+  background: linear-gradient(135deg, #ef6b64, #ff9b73);
+  box-shadow: 0 0 0 2px rgba(239, 91, 91, 0.18);
+}
+
+.flag-chip:hover {
+  transform: translateY(-1px);
+}
+
+.flag-setup-note {
+  margin: 0;
+  padding: 12px 14px;
+  border-radius: 16px;
+  background: rgba(232, 247, 255, 0.84);
+  border: 1px solid rgba(38, 114, 148, 0.1);
+  color: rgba(22, 72, 97, 0.78);
+  line-height: 1.5;
+}
+
+.boxing-gem-board {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+  margin-top: 14px;
+}
+
+.gem-chip {
+  padding: 12px 12px;
+  border-radius: 16px;
+  border: 1px solid rgba(132, 66, 118, 0.1);
+  background: rgba(255, 241, 248, 0.88);
+}
+
+.gem-chip strong {
+  display: block;
+  font-size: 0.92rem;
+  color: rgba(91, 36, 88, 0.86);
+}
+
+.gem-chip span {
+  display: block;
+  margin-top: 4px;
+  font-size: 0.76rem;
+  color: rgba(99, 40, 95, 0.72);
+}
+
+.gem-chip.ready {
+  background: linear-gradient(135deg, rgba(255, 206, 114, 0.22), rgba(255, 143, 171, 0.18));
+}
+
+.gem-chip.broken {
+  background: linear-gradient(135deg, rgba(135, 222, 171, 0.24), rgba(99, 202, 222, 0.18));
+}
+
+.race-setup-chip {
+  padding: 12px 10px;
+  border-radius: 16px;
+  background: rgba(241, 250, 255, 0.86);
+  border: 1px solid rgba(18, 92, 126, 0.1);
+  text-align: center;
+}
+
+.race-setup-chip strong {
+  display: block;
+  font-size: 1.02rem;
+  color: rgba(18, 63, 87, 0.84);
+}
+
+.race-setup-chip span {
+  display: block;
+  margin-top: 4px;
+  font-size: 0.74rem;
+  color: rgba(18, 72, 98, 0.72);
+}
+
+.race-setup-chip.active {
+  background: linear-gradient(135deg, rgba(23, 136, 201, 0.18), rgba(76, 224, 178, 0.18));
+  border-color: rgba(23, 136, 201, 0.24);
+}
+
+.race-setup-chip.player {
+  background: linear-gradient(135deg, rgba(255, 198, 104, 0.22), rgba(255, 146, 88, 0.18));
+}
+
+.race-standings {
+  display: grid;
+  gap: 8px;
+  margin-top: 14px;
+}
+
+.standing-row {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  gap: 10px;
+  align-items: center;
+  padding: 10px 12px;
+  border-radius: 14px;
+  background: rgba(236, 248, 252, 0.82);
+  border: 1px solid rgba(18, 92, 126, 0.08);
+}
+
+.standing-row strong {
+  color: rgba(18, 56, 76, 0.88);
+}
+
+.standing-row span {
+  color: rgba(18, 72, 98, 0.74);
+  font-size: 0.82rem;
+}
+
+.standing-row.podium-1 {
+  background: linear-gradient(135deg, rgba(255, 224, 119, 0.26), rgba(255, 202, 94, 0.18));
+}
+
+.standing-row.podium-2 {
+  background: linear-gradient(135deg, rgba(191, 223, 235, 0.26), rgba(224, 241, 247, 0.18));
+}
+
+.standing-row.podium-3 {
+  background: linear-gradient(135deg, rgba(255, 186, 132, 0.24), rgba(255, 216, 188, 0.18));
+}
+
+.standing-dot {
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  border: 2px solid rgba(255, 255, 255, 0.72);
+}
+
+.option-chip {
+  padding: 12px 10px;
+  border-radius: 16px;
+  background: rgba(255, 248, 227, 0.86);
+  border: 1px solid rgba(146, 98, 19, 0.1);
+  text-align: center;
+}
+
+.option-chip span {
+  display: block;
+  font-size: 0.76rem;
+  color: rgba(93, 61, 18, 0.7);
+}
+
+.option-chip strong {
+  display: block;
+  margin-top: 5px;
+  font-size: 1.02rem;
+  color: rgba(81, 49, 14, 0.84);
+}
+
+.option-chip.correct {
+  background: rgba(117, 224, 164, 0.28);
+  border-color: rgba(43, 149, 90, 0.22);
+}
+
+.option-chip.wrong {
+  background: rgba(255, 174, 142, 0.28);
+  border-color: rgba(221, 106, 71, 0.2);
+}
+
+@media (max-width: 1080px) {
+  .hero {
+    grid-template-columns: 1fr;
+  }
+
+  .hero-stats {
+    justify-content: flex-start;
+  }
+
+  .game-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .choice-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 720px) {
+  .shell {
+    width: min(100vw - 18px, 760px);
+    margin: 12px auto 24px;
+  }
+
+  .stage-card,
+  .photo-card,
+  .control-card {
+    border-radius: 22px;
+  }
+
+  .score-row,
+  .button-row {
+    grid-template-columns: 1fr;
+  }
+
+  .coin-choice-preview {
+    grid-template-columns: 1fr;
+  }
+
+  .race-setup-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .boxing-gem-board {
+    grid-template-columns: 1fr;
+  }
+
+  .stage-legend {
+    gap: 10px;
+    font-size: 0.86rem;
+  }
+}

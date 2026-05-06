@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="安仔小游戏乐园">
+  <defs>
+    <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#ffb45e" />
+      <stop offset="100%" stop-color="#ff6d63" />
+    </linearGradient>
+  </defs>
+  <rect width="64" height="64" rx="16" fill="url(#bg)" />
+  <circle cx="22" cy="24" r="8" fill="#fff8e8" />
+  <path d="M22 33 L22 49" stroke="#fff8e8" stroke-width="4.5" stroke-linecap="round" />
+  <path d="M22 37 L13 31" stroke="#fff8e8" stroke-width="4.5" stroke-linecap="round" />
+  <path d="M22 37 L31 31" stroke="#fff8e8" stroke-width="4.5" stroke-linecap="round" />
+  <path d="M22 49 L15 58" stroke="#fff8e8" stroke-width="4.5" stroke-linecap="round" />
+  <path d="M22 49 L29 58" stroke="#fff8e8" stroke-width="4.5" stroke-linecap="round" />
+  <rect x="38" y="16" width="8" height="22" rx="3" fill="#1f3146" />
+  <path d="M46 17 L57 21 L46 25 Z" fill="#ffffff" />
+  <path d="M46 25 L58 30 L46 35 Z" fill="#ef5353" />
+</svg>
